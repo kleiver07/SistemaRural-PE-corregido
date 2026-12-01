@@ -1,4 +1,4 @@
-"""Punto de entrada: ``python -m sistemarural``."""
+"""Punto de entrada: python -m sistemarural."""
 import os
 from pathlib import Path
 
@@ -13,7 +13,7 @@ def principal() -> None:
     carpeta = Path(
         os.environ.get(
             "SISTEMARURAL_DATOS",
-            Path(__file__).resolve().parents[2] / "datos",
+            Path(__file__).resolve().parents[1] / "datos",
         )
     )
     try:
