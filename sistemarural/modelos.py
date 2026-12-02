@@ -230,6 +230,10 @@ class Cita:
         fecha = _validar_fecha(fecha, "fecha de atención")
         if fecha > date.today():
             raise DatoInvalidoError("La fecha de atención no puede ser futura.")
+        if fecha < self.__fecha:
+            raise DatoInvalidoError(
+                "La atención no puede registrarse antes de la fecha programada de la cita."
+            )
         self.__atencion = Atencion(motivo, observaciones, fecha)
         self.__estado = EstadoCita.ATENDIDA
 
